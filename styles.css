@@ -1,0 +1,203 @@
+/* Add this at the very top */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Reset and base styles */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Center content vertically and horizontally */
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Add animated glowing particles for enhancement */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    z-index: 0;
+    animation: float 8s infinite alternate;
+}
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #38f9d7;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+body::after {
+    width: 250px;
+    height: 250px;
+    background: #4f8cff;
+    bottom: 10%;
+    right: 5%;
+    animation-delay: 2s;
+}
+@keyframes float {
+    0% { transform: translateY(0) scale(1);}
+    100% { transform: translateY(30px) scale(1.1);}
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37), 0 0 40px 0 #38f9d755;
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 48px 36px 36px 36px;
+    width: 370px;
+    animation: fadeIn 1s ease;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.4s;
+}
+
+.login-container:hover {
+    box-shadow: 0 12px 48px 0 #4f8cff77, 0 0 60px 0 #38f9d755;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-shadow: 0 2px 12px #0004, 0 0 8px #38f9d7aa;
+    font-size: 2rem;
+}
+
+.input-group {
+    margin-bottom: 26px;
+    position: relative;
+    width: 100%;
+}
+
+label {
+    color: #e0e0e0;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    display: block;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.85);
+    font-size: 1.05rem;
+    transition: box-shadow 0.3s, background 0.3s;
+    box-shadow: 0 2px 12px #0001;
+    outline: none;
+    font-weight: 500;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px #38f9d7bb, 0 2px 12px #4f8cff33;
+}
+
+.error-message {
+    color: #ff4d4f;
+    font-size: 0.95rem;
+    margin-top: 4px;
+    min-height: 18px;
+    display: block;
+    transition: opacity 0.3s;
+    opacity: 0;
+    font-weight: 500;
+}
+
+.input-group input:invalid ~ .error-message {
+    opacity: 1;
+}
+
+.feedback-message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 1.08rem;
+    min-height: 22px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    text-shadow: 0 2px 8px #0002;
+}
+
+button[type="submit"] {
+    width: 100%;
+    display: block;
+    padding: 14px 0;
+    background: linear-gradient(90deg, #4f8cff 0%, #38f9d7 100%);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px #4f8cff55;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    z-index: 1;
+    outline: none;
+}
+
+button[type="submit"]:hover, button[type="submit"]:focus {
+    transform: translateY(-2px) scale(1.04);
+    background: linear-gradient(90deg, #38f9d7 0%, #4f8cff 100%);
+    box-shadow: 0 8px 32px #38f9d7aa;
+}
+
+button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.18) 100%);
+    transform: rotate(25deg);
+    animation: shine 2.5s infinite linear;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 120%; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        width: 98vw;
+        padding: 28px 4vw 24px 4vw;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+}
